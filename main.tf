@@ -18,5 +18,12 @@ resource "aws_redshiftdata_statement" "redshiftdata_statements" {
       value = parameters.value.value
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
